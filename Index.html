@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/brython/3.12.0/brython.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/brython/3.12.0/brython_stdlib.min.js"></script>
+    
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #0b3d91; color: white; text-align: center; }
+        #game-container { width: 400px; margin: 30px auto; background: #111; padding: 20px; border-radius: 10px; display: inline-block; }
+        table { border-collapse: separate; border-spacing: 10px; margin: 0 auto; }
+        td { width: 80px; height: 80px; background: #222; border-radius: 5px; 
+             font-weight: bold; font-size: 1.1rem; text-align: center; vertical-align: middle; }
+    </style>
+</head>
+
+<body onload="brython()">
+    <h1>Stardance 2048: Stellar exploration</h1>
+    <p>Use Arrow keys to merge the objects</p>
+    
+    <div id="game-container">
+        <table id="grid-table">
+            </table>
+    </div>
+
+<script type="python">
+from browser import document, html
+import random
+
+THEME = {
+    0: "",
+    2: "☁️ Dust",
+    4: "🪨 Rock"
+}
+
+board = [[0]*4 for _ in range(4)]
+
+def spawn_tile():
+    empty = [(r, c) for r in range(4) for c in range(4) if board[r][c] == 0]
+    if empty:
+        r, c = random.choice(empty)
+        board[r][c] = 2 if random.random() < 0.9 else 4
+
+def render_board():
+    table = document["grid-table"]
+    table.clear()
+    for r in range(4):
+        row = html.TR()
+        for c in range(4):
+            value = board[r][c]
+            text = THEME.get(value, str(value))
+            cell = html.TD(text)
+            row <= cell
+        table <= row
+
+# Start game
+spawn_tile()
+spawn_tile()
+render_board()
+</script>
+</body>
+</html>
